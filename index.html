@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="検査結果">
+<meta name="theme-color" content="#f6f8f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c2224" media="(prefers-color-scheme: dark)">
+<title>検査結果</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#f6f8f8; --card:#ffffff; --text:#2b3438; --sub:#6b777b; --line:#dde4e5;
+  --accent:#3f7a78; --accent-soft:#e3efee;
+  --hi:#a9544b; --hi-bg:#f6e6e3; --lo:#3f6a92; --lo-bg:#e3ecf5;
+  --band:rgba(63,122,120,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1c2224; --card:#252d2f; --text:#e3e8e9; --sub:#9aa6a9; --line:#364043;
+    --accent:#7fb5b1; --accent-soft:#2c3d3d;
+    --hi:#e09a90; --hi-bg:#47302d; --lo:#93b6d8; --lo-bg:#2b3947;
+    --band:rgba(127,181,177,.16);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body,button,input,select{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+body{font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+header h1{font-size:17px;font-weight:600;margin:0;flex:1}
+header .meta{font-size:12px;color:var(--sub)}
+main{padding:12px 12px calc(env(safe-area-inset-bottom) + 84px);max-width:960px;margin:0 auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:none;padding:10px 0 12px;font-size:12px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:var(--accent);font-weight:600}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.note{font-size:12.5px;color:var(--sub);margin:4px 0}
+.empty{text-align:center;color:var(--sub);padding:40px 16px}
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.danger{background:transparent;border-color:var(--hi);color:var(--hi)}
+.btn.small{padding:4px 10px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=date],input[type=number],select{font-size:16px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-width:0}
+label.chk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--sub)}
+
+/* 経年表 */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 2px 10px}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-height:calc(100vh - 210px)}
+table.trend{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
+table.trend th,table.trend td{padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;background:var(--card)}
+table.trend thead th{position:sticky;top:0;z-index:3;font-size:12.5px;color:var(--sub);font-weight:600;background:var(--card)}
+table.trend .item{position:sticky;left:0;z-index:2;text-align:left;border-right:1px solid var(--line);max-width:9.5em;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+table.trend thead .item{z-index:4}
+table.trend td.item{color:var(--accent)}
+table.trend .item small{display:block;color:var(--sub);font-size:11px;font-weight:400}
+table.trend td.ref{font-size:12px;color:var(--sub);text-align:left}
+table.trend td.v{cursor:pointer}
+td.v.H{background:var(--hi-bg);color:var(--hi);font-weight:600}
+td.v.L{background:var(--lo-bg);color:var(--lo);font-weight:600}
+td.v .ar{font-size:11px;color:var(--sub);margin-left:3px;font-weight:400}
+td.v .fl{font-size:11px;margin-left:2px}
+td.v.none{color:var(--line)}
+
+/* グラフ */
+.gsel{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.gsel select{flex:1}
+.chart svg{width:100%;height:auto;display:block}
+.chart .axis{stroke:var(--line);stroke-width:1}
+.chart .tick{fill:var(--sub);font-size:10px}
+.chart .band{fill:var(--band)}
+.chart .bandline{stroke:var(--accent);stroke-width:.8;stroke-dasharray:3 3;opacity:.6}
+.chart .ln{stroke:var(--accent);stroke-width:2;fill:none}
+.chart .pt{fill:var(--accent)}
+.chart .pt.H{fill:var(--hi)}.chart .pt.L{fill:var(--lo)}
+.chart .lbl{fill:var(--text);font-size:10.5px;text-anchor:middle}
+table.list{width:100%;border-collapse:collapse;font-size:14px}
+table.list th,table.list td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+table.list th:first-child,table.list td:first-child{text-align:left}
+table.list th{font-size:12px;color:var(--sub);font-weight:600}
+table.list td.H{color:var(--hi);font-weight:600}table.list td.L{color:var(--lo);font-weight:600}
+
+/* データ */
+.datelist{list-style:none;margin:0;padding:0}
+.datelist li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.datelist li span{flex:1}
+.entry{width:100%;border-collapse:collapse;font-size:14px}
+.entry td{padding:4px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
+.entry td:first-child{max-width:9em}
+.entry input{width:100%;font-size:16px;padding:5px 6px}
+.entry .u{font-size:11.5px;color:var(--sub);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:13.5px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+.update{display:none;position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 56px);z-index:40;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;align-items:center;gap:8px;font-size:14px}
+.update.show{display:flex}
+.update span{flex:1}
+@media (min-width:700px){ body{font-size:16px} table.trend{font-size:15px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>検査結果</h1>
+  <span class="meta" id="hdrMeta"></span>
+</header>
+<div class="update" id="updBar"><span>新しい版があります</span><button class="btn small" id="updBtn">更新する</button></div>
+
+<main>
+  <!-- 経年表 -->
+  <section class="view on" id="v-table">
+    <div class="toolbar">
+      <label class="chk"><input type="checkbox" id="onlyOut"> 基準外がある項目だけ</label>
+      <div class="legend">
+        <span><i style="background:var(--hi-bg);border:1px solid var(--hi)"></i>高い</span>
+        <span><i style="background:var(--lo-bg);border:1px solid var(--lo)"></i>低い</span>
+        <span>↑↓ 前回比</span>
+      </div>
+    </div>
+    <div id="tableArea"></div>
+    <p class="note">項目名をタップするとグラフ、値をタップすると修正できます。左が新しい日付です。</p>
+  </section>
+
+  <!-- グラフ -->
+  <section class="view" id="v-graph">
+    <div class="gsel">
+      <button class="btn ghost small" id="gPrev" aria-label="前の項目">◀</button>
+      <select id="gItem"></select>
+      <button class="btn ghost small" id="gNext" aria-label="次の項目">▶</button>
+    </div>
+    <div class="card chart" id="chartArea"></div>
+    <div class="card" id="gList"></div>
+  </section>
+
+  <!-- データ -->
+  <section class="view" id="v-data">
+    <div class="card">
+      <h2>CSVを取り込む</h2>
+      <p class="note">列：採取日, No, 検査項目, 結果, 判定, 下限値, 上限値, 単位（採取日の列がないときは日付を聞きます）。複数ファイルをまとめて選べます。同じ日付・同じ項目は上書きします。</p>
+      <div class="row"><button class="btn" id="impBtn">ファイルを選ぶ</button></div>
+      <input type="file" id="impFile" accept=".csv,text/csv,text/plain" multiple hidden>
+    </div>
+
+    <div class="card">
+      <h2>1回分を手入力</h2>
+      <div class="row" style="margin-bottom:8px">
+        <input type="date" id="enDate">
+        <button class="btn ghost small" id="enAddRow">＋ 項目を追加</button>
+      </div>
+      <div id="enArea"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="enSave">保存</button></div>
+      <p class="note">値を入れた項目だけ保存します。基準値と単位は前回の値が入っています。</p>
+    </div>
+
+    <div class="card">
+      <h2>登録済みの採取日</h2>
+      <ul class="datelist" id="dateList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>項目名をまとめる</h2>
+      <p class="note">年によって項目名が違うとき（例：ヘモグロビン → ヘモグロビン濃度）、1つにまとめます。</p>
+      <div class="row">
+        <select id="mgFrom"></select><span>→</span>
+        <input type="text" id="mgTo" list="mgList" placeholder="まとめ先の名前"><datalist id="mgList"></datalist>
+        <button class="btn small" id="mgBtn">まとめる</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>バックアップ</h2>
+      <p class="note">データはこの端末の中だけに保存しています。全データをCSVで書き出し、iCloud Driveなどに保存しておけます。別の端末へは、このCSVを「CSVを取り込む」で読み込みます。</p>
+      <div class="row">
+        <button class="btn" id="expBtn">全データを書き出す</button>
+        <button class="btn danger" id="clrBtn">全データを消す</button>
+      </div>
+    </div>
+    <p class="note" style="text-align:center">検査結果 v1.0</p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="on" data-v="v-table"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>経年表</button>
+  <button data-v="v-graph"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg>グラフ</button>
+  <button data-v="v-data"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>データ</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const KEY = 'kensa-data-v1';
+let DB = load();           // {records:[{d,name,v,f,lo,hi,u,no}]}
+let curItem = null;
+
+function load(){
+  try{ const o = JSON.parse(localStorage.getItem(KEY)); if(o && Array.isArray(o.records)) return o; }catch(e){}
+  return {records:[]};
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){ toast('保存できませんでした'); }
+}
+if(navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(()=>{}); }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ---------- 値の扱い ---------- */
+function normName(s){ return String(s||'').normalize('NFKC').replace(/\s+/g,' ').trim(); }
+function normDate(s){
+  s = String(s||'').normalize('NFKC').trim().replace(/[年月.\-]/g,'/').replace(/日/,'');
+  const m = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if(!m) return null;
+  return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+}
+function fmtDate(d){ const [y,m,dd]=d.split('-'); return `${y}/${+m}/${+dd}`; }
+function num(v){ if(v===''||v==null) return null; const n=parseFloat(String(v).normalize('NFKC').replace(/,/g,'')); return /^[<>≦≧]/.test(String(v).trim()) ? null : (isNaN(n)?null:n); }
+function judge(r){
+  const f = String(r.f||'').toUpperCase();
+  if(f.startsWith('H')) return 'H';
+  if(f.startsWith('L')) return 'L';
+  const n=num(r.v), lo=num(r.lo), hi=num(r.hi);
+  if(n==null) return '';
+  if(hi!=null && n>hi) return 'H';
+  if(lo!=null && n<lo) return 'L';
+  return '';
+}
+function dates(){ return [...new Set(DB.records.map(r=>r.d))].sort().reverse(); }
+function items(){
+  // 新しい日付の並び順を優先し、古い日付にしかない項目を後ろへ
+  const ds = dates(), seen = new Set(), out=[];
+  for(const d of ds){
+    DB.records.filter(r=>r.d===d).sort((a,b)=>(a.no??999)-(b.no??999)).forEach(r=>{ if(!seen.has(r.name)){seen.add(r.name); out.push(r.name);} });
+  }
+  return out;
+}
+function get(d,name){ return DB.records.find(r=>r.d===d && r.name===name); }
+function latest(name){ return DB.records.filter(r=>r.name===name).sort((a,b)=>a.d<b.d?1:-1)[0]; }
+function upsert(rec){
+  const i = DB.records.findIndex(r=>r.d===rec.d && r.name===rec.name);
+  if(i>=0) DB.records[i]=rec; else DB.records.push(rec);
+}
+
+/* ---------- 経年表 ---------- */
+function renderTable(){
+  const ds=dates(), its=items();
+  $('hdrMeta').textContent = ds.length ? `${ds.length}回分・${fmtDate(ds[ds.length-1])}〜${fmtDate(ds[0])}` : '';
+  if(!ds.length){ $('tableArea').innerHTML='<div class="empty">まだデータがありません。<br>「データ」タブからCSVを取り込むか、手入力してください。</div>'; return; }
+  const only=$('onlyOut').checked;
+  let h='<div class="tblwrap"><table class="trend"><thead><tr><th class="item">検査項目</th><th>基準値</th>';
+  ds.forEach(d=>h+=`<th>${fmtDate(d)}</th>`);
+  h+='</tr></thead><tbody>';
+  for(const name of its){
+    const L=latest(name);
+    if(only && !ds.some(d=>{const r=get(d,name); return r && judge(r);})) continue;
+    const ref = (L.lo!==''||L.hi!=='') ? `${esc(L.lo)}–${esc(L.hi)}` : '';
+    h+=`<tr><td class="item" data-item="${esc(name)}">${esc(name)}<small>${esc(L.u)}</small></td><td class="ref">${ref}</td>`;
+    ds.forEach((d,i)=>{
+      const r=get(d,name);
+      if(!r){ h+=`<td class="v none" data-d="${d}" data-item="${esc(name)}">–</td>`; return; }
+      const j=judge(r);
+      let ar='';
+      for(let k=i+1;k<ds.length;k++){ const p=get(ds[k],name); if(p){ const a=num(r.v),b=num(p.v); if(a!=null&&b!=null) ar = a>b?'↑':a<b?'↓':'→'; break; } }
+      h+=`<td class="v ${j}" data-d="${d}" data-item="${esc(name)}">${esc(r.v)}${j?`<span class="fl">${j}</span>`:''}${ar?`<span class="ar">${ar}</span>`:''}</td>`;
+    });
+    h+='</tr>';
+  }
+  h+='</tbody></table></div>';
+  $('tableArea').innerHTML=h;
+}
+$('onlyOut').addEventListener('change',renderTable);
+$('tableArea').addEventListener('click',e=>{
+  const td=e.target.closest('td'); if(!td) return;
+  const name=td.dataset.item;
+  if(td.classList.contains('item')){ curItem=name; show('v-graph'); return; }
+  if(td.classList.contains('v')){
+    const d=td.dataset.d, r=get(d,name);
+    const nv = prompt(`${fmtDate(d)}　${name}\n値を入力（空にすると削除）`, r? r.v : '');
+    if(nv===null) return;
+    if(nv.trim()===''){ if(r){ DB.records=DB.records.filter(x=>x!==r); } }
+    else if(r){ r.v=nv.trim(); r.f=''; }
+    else { const L=latest(name); DB.records.push({d,name,v:nv.trim(),f:'',lo:L.lo,hi:L.hi,u:L.u,no:L.no}); }
+    save(); renderAll();
+  }
+});
+
+/* ---------- グラフ ---------- */
+function renderGraph(){
+  const its=items();
+  const sel=$('gItem');
+  if(!its.length){ sel.innerHTML=''; $('chartArea').innerHTML='<div class="empty">データがありません</div>'; $('gList').innerHTML=''; return; }
+  if(!curItem || !its.includes(curItem)) curItem=its[0];
+  sel.innerHTML=its.map(n=>`<option${n===curItem?' selected':''}>${esc(n)}</option>`).join('');
+  const recs=DB.records.filter(r=>r.name===curItem).sort((a,b)=>a.d<b.d?-1:1);
+  const L=latest(curItem);
+  const pts=recs.map(r=>({r,x:new Date(r.d).getTime(),y:num(r.v),j:judge(r)})).filter(p=>p.y!=null);
+  const lo=num(L.lo), hi=num(L.hi);
+  const W=360,H=230,ml=40,mr=14,mt=16,mb=34;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(curItem)}の推移">`;
+  if(!pts.length){ s+=`<text x="${W/2}" y="${H/2}" class="tick" text-anchor="middle">数値のデータがありません</text></svg>`; }
+  else{
+    let ys=pts.map(p=>p.y); if(lo!=null) ys.push(lo); if(hi!=null) ys.push(hi);
+    let y0=Math.min(...ys), y1=Math.max(...ys); if(y0===y1){y0-=1;y1+=1;}
+    const pad=(y1-y0)*.12; y0-=pad; y1+=pad; if(Math.min(...ys)>=0 && y0<0) y0=0;
+    const xs=pts.map(p=>p.x); let x0=Math.min(...xs), x1=Math.max(...xs);
+    const X = x => x0===x1 ? ml+(W-ml-mr)/2 : ml+(x-x0)/(x1-x0)*(W-ml-mr-20)+10;
+    const Y = y => mt+(y1-y)/(y1-y0)*(H-mt-mb);
+    // 目盛り
+    const step=niceStep((y1-y0)/4); const dec=Math.max(0,-Math.floor(Math.log10(step)));
+    for(let v=Math.ceil(y0/step)*step; v<=y1; v+=step){ s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" class="axis" opacity=".5"/><text x="${ml-5}" y="${Y(v)+3}" class="tick" text-anchor="end">${v.toFixed(dec)}</text>`; }
+    // 基準範囲
+    if(lo!=null||hi!=null){
+      const top=Y(hi!=null?hi:y1), bot=Y(lo!=null?lo:y0);
+      s+=`<rect x="${ml}" y="${top}" width="${W-ml-mr}" height="${Math.max(0,bot-top)}" class="band"/>`;
+      if(hi!=null) s+=`<line x1="${ml}" x2="${W-mr}" y1="${top}" y2="${top}" class="bandline"/>`;
+      if(lo!=null) s+=`<line x1="${ml}" x2="${W-mr}" y1="${bot}" y2="${bot}" class="bandline"/>`;
+    }
+    s+=`<line x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}" class="axis"/>`;
+    s+=`<polyline class="ln" points="${pts.map(p=>X(p.x)+','+Y(p.y)).join(' ')}"/>`;
+    const every=Math.ceil(pts.length/5);
+    pts.forEach((p,i)=>{
+      s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.2" class="pt ${p.j}"/>`;
+      if(pts.length<=8 || i%every===0 || i===pts.length-1) s+=`<text x="${X(p.x)}" y="${Y(p.y)-8}" class="lbl">${esc(p.r.v)}</text>`;
+      if(i%every===0 || i===pts.length-1){ const [yy,mm]=p.r.d.split('-'); s+=`<text x="${X(p.x)}" y="${H-mb+15}" class="tick" text-anchor="middle">${yy}/${+mm}</text>`; }
+    });
+    s+='</svg>';
+  }
+  const ref=(L.lo!==''||L.hi!=='')?`基準値 ${esc(L.lo)}–${esc(L.hi)} ${esc(L.u)}（最新の報告書の値）`:esc(L.u);
+  $('chartArea').innerHTML=`<h2>${esc(curItem)}</h2><p class="note">${ref}</p>${s}`;
+  let t='<table class="list"><thead><tr><th>採取日</th><th>結果</th><th>前回比</th><th>基準値</th></tr></thead><tbody>';
+  const rev=[...recs].reverse();
+  rev.forEach((r,i)=>{
+    const j=judge(r), p=rev[i+1]; let diff='';
+    if(p){ const a=num(r.v),b=num(p.v); if(a!=null&&b!=null){ const dd=a-b; const dec=Math.max(decs(r.v),decs(p.v)); diff=(dd>0?'+':'')+dd.toFixed(dec); } }
+    t+=`<tr><td>${fmtDate(r.d)}</td><td class="${j}">${esc(r.v)}${j?' '+j:''}</td><td>${diff}</td><td>${esc(r.lo)}–${esc(r.hi)}</td></tr>`;
+  });
+  $('gList').innerHTML=t+'</tbody></table>';
+}
+function decs(v){ const m=String(v).match(/\.(\d+)/); return m?m[1].length:0; }
+function niceStep(x){ const p=Math.pow(10,Math.floor(Math.log10(x))); const f=x/p; return (f<1.5?1:f<3?2:f<7?5:10)*p; }
+$('gItem').addEventListener('change',e=>{curItem=e.target.value; renderGraph();});
+$('gPrev').addEventListener('click',()=>{const a=items(),i=a.indexOf(curItem); curItem=a[(i-1+a.length)%a.length]; renderGraph();});
+$('gNext').addEventListener('click',()=>{const a=items(),i=a.indexOf(curItem); curItem=a[(i+1)%a.length]; renderGraph();});
+
+/* ---------- CSV ---------- */
+function parseCSV(text){
+  text=text.replace(/^﻿/,'');
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; }
+    else f+=c;
+  }
+  if(f!==''||row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function decodeFile(buf){
+  const u8=new Uint8Array(buf);
+  try{ return new TextDecoder('utf-8',{fatal:true}).decode(u8); }
+  catch(e){ try{ return new TextDecoder('shift_jis').decode(u8); }catch(e2){ return new TextDecoder().decode(u8); } }
+}
+function importText(text, fname){
+  const rows=parseCSV(text); if(!rows.length) return 0;
+  const head=rows[0].map(h=>normName(h));
+  const col = (...names) => head.findIndex(h=>names.includes(h));
+  const ci={d:col('採取日','日付','検査日'), no:col('No','NO','No.'), name:col('検査項目','項目'), v:col('結果','値'), f:col('判定'), lo:col('下限値','下限'), hi:col('上限値','上限'), u:col('単位')};
+  if(ci.name<0||ci.v<0){ toast(`${fname}：「検査項目」「結果」の列が見つかりません`); return 0; }
+  let fixedDate=null;
+  if(ci.d<0){
+    const ans=prompt(`${fname} の採取日を入力してください（例：2026/4/4）`);
+    fixedDate=normDate(ans); if(!fixedDate){ toast('日付が読めなかったため取り込みませんでした'); return 0; }
+  }
+  let n=0;
+  for(const r of rows.slice(1)){
+    const name=normName(r[ci.name]); const v=(r[ci.v]||'').trim();
+    if(!name||v==='') continue;
+    const d=fixedDate || normDate(r[ci.d]); if(!d) continue;
+    upsert({d,name,v,f:ci.f>=0?(r[ci.f]||'').trim():'',lo:ci.lo>=0?(r[ci.lo]||'').trim():'',hi:ci.hi>=0?(r[ci.hi]||'').trim():'',u:ci.u>=0?(r[ci.u]||'').trim():'',no:ci.no>=0?(parseInt(r[ci.no])||null):null});
+    n++;
+  }
+  return n;
+}
+$('impBtn').addEventListener('click',()=>$('impFile').click());
+$('impFile').addEventListener('change',async e=>{
+  let total=0;
+  for(const f of e.target.files){ total+=importText(decodeFile(await f.arrayBuffer()), f.name); }
+  e.target.value='';
+  save(); renderAll(); toast(`${total}件を取り込みました`);
+});
+function csvCell(s){ s=String(s??''); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+$('expBtn').addEventListener('click',async()=>{
+  if(!DB.records.length){ toast('データがありません'); return; }
+  const its=items();
+  const recs=[...DB.records].sort((a,b)=> a.d!==b.d ? (a.d<b.d?-1:1) : (its.indexOf(a.name)-its.indexOf(b.name)));
+  let csv='採取日,No,検査項目,結果,判定,下限値,上限値,単位\n';
+  recs.forEach(r=>{ csv+=[fmtDate(r.d),r.no??'',r.name,r.v,r.f,r.lo,r.hi,r.u].map(csvCell).join(',')+'\n'; });
+  const now=new Date(); const fn=`検査結果_バックアップ_${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}.csv`;
+  const file=new File(['﻿'+csv],fn,{type:'text/csv'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],title:fn}); return; }catch(err){ if(err.name==='AbortError') return; }
+  }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=fn; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+});
+$('clrBtn').addEventListener('click',()=>{
+  if(!DB.records.length) return;
+  if(!confirm('全データを消します。先にバックアップを書き出しましたか？\nこの操作は元に戻せません。')) return;
+  DB={records:[]}; save(); renderAll(); toast('全データを消しました');
+});
+
+/* ---------- 手入力 ---------- */
+let extraRows=0;
+function renderEntry(){
+  const its=items();
+  let h='<table class="entry"><tbody>';
+  its.forEach((name,i)=>{
+    const L=latest(name);
+    h+=`<tr data-name="${esc(name)}"><td>${esc(name)}</td><td><input inputmode="decimal" class="ev" data-i="${i}"></td><td class="u">${esc(L.lo)}–${esc(L.hi)}<br>${esc(L.u)}</td></tr>`;
+  });
+  for(let k=0;k<extraRows;k++){
+    h+=`<tr class="ex"><td><input type="text" class="en" placeholder="項目名"></td><td><input inputmode="decimal" class="ev"></td><td class="u"><input type="text" class="eu" placeholder="単位" style="width:5em"></td></tr>`;
+  }
+  $('enArea').innerHTML=h+'</tbody></table>';
+}
+$('enAddRow').addEventListener('click',()=>{ const keep=[...$('enArea').querySelectorAll('input')].map(x=>x.value); extraRows++; renderEntry(); [...$('enArea').querySelectorAll('input')].forEach((x,i)=>{ if(keep[i]!==undefined) x.value=keep[i]; }); });
+$('enSave').addEventListener('click',()=>{
+  const d=$('enDate').value; if(!d){ toast('採取日を入れてください'); return; }
+  let n=0;
+  $('enArea').querySelectorAll('tr').forEach(tr=>{
+    const v=tr.querySelector('.ev').value.trim(); if(v==='') return;
+    if(tr.classList.contains('ex')){
+      const name=normName(tr.querySelector('.en').value); if(!name) return;
+      upsert({d,name,v,f:'',lo:'',hi:'',u:tr.querySelector('.eu').value.trim(),no:null});
+    } else {
+      const name=tr.dataset.name, L=latest(name);
+      upsert({d,name,v,f:'',lo:L.lo,hi:L.hi,u:L.u,no:L.no});
+    }
+    n++;
+  });
+  if(!n){ toast('値が入っていません'); return; }
+  extraRows=0; save(); renderAll(); toast(`${fmtDate(d)} の${n}件を保存しました`);
+});
+
+/* ---------- 採取日・項目名 ---------- */
+function renderDataLists(){
+  const ds=dates();
+  $('dateList').innerHTML = ds.length ? ds.map(d=>`<li><span>${fmtDate(d)}（${DB.records.filter(r=>r.d===d).length}項目）</span><button class="btn danger small" data-del="${d}">削除</button></li>`).join('') : '<li><span class="note">なし</span></li>';
+  const its=items();
+  $('mgFrom').innerHTML=its.map(n=>`<option>${esc(n)}</option>`).join('');
+  $('mgList').innerHTML=its.map(n=>`<option value="${esc(n)}">`).join('');
+}
+$('dateList').addEventListener('click',e=>{
+  const d=e.target.dataset.del; if(!d) return;
+  if(!confirm(`${fmtDate(d)} のデータをすべて削除します。元に戻せません。`)) return;
+  DB.records=DB.records.filter(r=>r.d!==d); save(); renderAll(); toast('削除しました');
+});
+$('mgBtn').addEventListener('click',()=>{
+  const from=$('mgFrom').value, to=normName($('mgTo').value);
+  if(!from||!to||from===to){ toast('まとめ先の名前を入れてください'); return; }
+  const clash=DB.records.filter(r=>r.name===from && get(r.d,to));
+  if(clash.length && !confirm(`${clash.length}回分は「${to}」にも値があります。「${to}」の値を残し、「${from}」の値は捨てます。よろしいですか？`)) return;
+  DB.records=DB.records.filter(r=>!(r.name===from && get(r.d,to)));
+  DB.records.forEach(r=>{ if(r.name===from) r.name=to; });
+  $('mgTo').value=''; save(); renderAll(); toast(`「${from}」を「${to}」にまとめました`);
+});
+
+/* ---------- 画面切り替え ---------- */
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));
+  if(id==='v-graph') renderGraph();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+function renderAll(){ renderTable(); renderGraph(); renderEntry(); renderDataLists(); }
+(function(){ const t=new Date(); $('enDate').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; })();
+renderAll();
+
+/* ---------- オフライン（Service Worker） ---------- */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const ask=w=>{ $('updBar').classList.add('show'); $('updBtn').onclick=()=>w.postMessage('skipWaiting'); };
+    if(reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
+    reg.addEventListener('updatefound',()=>{ const w=reg.installing; w.addEventListener('statechange',()=>{ if(w.state==='installed' && navigator.serviceWorker.controller) ask(w); }); });
+  }).catch(()=>{});
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){ reloaded=true; location.reload(); } });
+}
+</script>
+</body>
+</html>
